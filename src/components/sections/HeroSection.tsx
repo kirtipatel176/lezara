@@ -112,7 +112,7 @@ export function HeroSection() {
             data-hero-animate
             className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1C1C1E]/90 border border-white/15 text-[11px] sm:text-xs font-normal text-white/75 hover:text-white hover:border-white/30 transition-colors mb-5"
           >
-            <span>5,000 sq. ft Club</span>
+            <span>AK Plaza · Dholi Kui</span>
             <span className="text-white/40">·</span>
             <span className="text-white font-medium">Kapadvanj</span>
             <span aria-hidden="true">→</span>
@@ -129,7 +129,7 @@ export function HeroSection() {
             data-hero-animate
             className="mt-4 sm:mt-5 text-sm sm:text-lg font-medium text-[#A1A1AA] max-w-xl leading-relaxed tracking-[-0.01em]"
           >
-            Commercial strength and cardio equipment, certified floor coaches, and a calm, focused training community.
+            Strength training, cardio, yoga, and certified personal guidance in Dholi Kui, Kapadvanj.
           </p>
 
           {/* Rating / Social Proof */}
@@ -140,7 +140,7 @@ export function HeroSection() {
             <span className="text-[#FF7A00] tracking-tight" aria-hidden="true">
               ★★★★★
             </span>
-            <span className="font-medium">Trusted by 500+ Kapadvanj members</span>
+            <span className="font-medium">4.5 Rated · 80+ Kapadvanj Reviews</span>
           </div>
 
           {/* Primary White Pill CTA */}
@@ -168,10 +168,10 @@ export function HeroSection() {
             data-hero-animate
             className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] text-white/45"
           >
-            <span>₹0 Joining Fee</span>
-            <span>Certified Coaches</span>
-            <span>Mon–Sat 6 AM – 10 PM</span>
-            <span>Steam &amp; Lockers</span>
+            <span>Strength · Cardio · Yoga</span>
+            <span>Mon–Sat 5–9 AM &amp; 5–9 PM</span>
+            <span>Sun Closed</span>
+            <span>AK Plaza, Dholi Kui</span>
           </div>
         </div>
       </div>

@@ -96,7 +96,7 @@ export default function RootLayout({
       "Premium fitness club offering strength, conditioning, and personal coaching in Kapadvanj, Gujarat.",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Station Road, Near Town Hall Circle",
+      "streetAddress": "AK Plaza, Kapadvanj - Modasa Road, Dholi Kui",
       "addressLocality": "Kapadvanj",
       "addressRegion": "Gujarat",
       "postalCode": "387620",
@@ -109,18 +109,23 @@ export default function RootLayout({
     },
     "url": "https://lezarafitness.com",
     "telephone": "+919825012345",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.5",
+      "reviewCount": "80",
+    },
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        "opens": "06:00",
-        "closes": "22:00",
+        "opens": "05:00",
+        "closes": "09:00",
       },
       {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Sunday"],
-        "opens": "07:00",
-        "closes": "13:00",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "17:00",
+        "closes": "21:00",
       },
     ],
     "priceRange": "$$",

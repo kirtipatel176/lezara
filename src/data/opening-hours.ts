@@ -7,23 +7,23 @@ export interface OpeningHoursSchedule {
 export const weeklySchedule: OpeningHoursSchedule[] = [
   {
     dayGroup: "Monday – Friday",
-    hours: "6:00 AM – 10:00 PM",
-    note: "Peak morning: 6:30–9:00 AM | Peak evening: 6:00–8:30 PM",
+    hours: "5:00 AM – 9:00 AM · 5:00 PM – 9:00 PM",
+    note: "Morning and evening coached training batches",
   },
   {
     dayGroup: "Saturday",
-    hours: "6:00 AM – 10:00 PM",
-    note: "All floors open with certified trainer supervision",
+    hours: "5:00 AM – 9:00 AM · 5:00 PM – 9:00 PM",
+    note: "All training zones open with certified trainer supervision",
   },
   {
     dayGroup: "Sunday",
-    hours: "7:00 AM – 1:00 PM",
-    note: "Dedicated mobility, recovery & light cardio sessions",
+    hours: "Closed",
+    note: "Weekly rest & facility deep-sanitization day",
   },
 ];
 
 export const operatingHoursSummary = {
-  headline: "Consistent 7-Day Access",
-  description: "Floor trainers are stationed on both floors throughout all open hours for spot assistance, equipment adjustment, and guidance.",
-  quickText: "Mon–Sat: 6:00 AM – 10:00 PM | Sun: 7:00 AM – 1:00 PM",
+  headline: "Morning & Evening Sessions",
+  description: "Floor trainers are stationed throughout both morning (5:00 AM – 9:00 AM) and evening (5:00 PM – 9:00 PM) sessions.",
+  quickText: "Mon–Sat: 5:00 AM – 9:00 AM, 5:00 PM – 9:00 PM | Sun: Closed",
 };

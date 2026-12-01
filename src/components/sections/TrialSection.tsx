@@ -13,7 +13,7 @@ export function TrialSection() {
   const [phone, setPhone] = useState("");
   const [goal, setGoal] = useState("Build Muscle");
   const [date, setDate] = useState("");
-  const [time, setTime] = useState("Morning (6:00 AM – 10:00 AM)");
+  const [time, setTime] = useState("Morning (5:00 AM – 9:00 AM)");
   const [submitted, setSubmitted] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -66,7 +66,7 @@ export function TrialSection() {
           <div data-trial-reveal className="lg:col-span-5 space-y-4">
             <div>
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#1C1C1E] border border-white/10 text-[11px] font-normal text-white/75 mb-3">
-                06 · Book a Visit
+                07 · Book a Visit
               </span>
               <h2 className="text-2xl sm:text-4xl font-semibold tracking-[-0.04em] leading-tight text-white">
                 Experience the floor in person.
@@ -187,9 +187,8 @@ export function TrialSection() {
                     onChange={(e) => setTime(e.target.value)}
                     className="w-full rounded-lg border border-white/15 bg-black px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#2F80FF]"
                   >
-                    <option value="Morning (6:00 AM – 10:00 AM)">Morning (6:00 AM – 10:00 AM)</option>
-                    <option value="Midday (10:00 AM – 4:00 PM)">Midday (10:00 AM – 4:00 PM)</option>
-                    <option value="Evening (4:00 PM – 10:00 PM)">Evening (4:00 PM – 10:00 PM)</option>
+                    <option value="Morning (5:00 AM – 9:00 AM)">Morning (5:00 AM – 9:00 AM)</option>
+                    <option value="Evening (5:00 PM – 9:00 PM)">Evening (5:00 PM – 9:00 PM)</option>
                   </select>
                 </div>
 

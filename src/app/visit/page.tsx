@@ -139,15 +139,15 @@ export default function VisitPage() {
                     Operating Hours
                   </span>
                   <h2 className="text-sm font-semibold text-white leading-snug">
-                    Mon – Sat: 6:00 AM – 10:00 PM
+                    Mon – Sat: 5:00 AM – 9:00 AM &amp; 5:00 PM – 9:00 PM
                   </h2>
                   <p className="text-xs text-[#A1A1AA] mt-1">
-                    Continuous 16-hour open floor access.
+                    Morning &amp; evening coached sessions.
                   </p>
                   <div className="mt-3 pt-3 border-t border-white/10 space-y-1.5 text-xs">
                     <div className="flex justify-between">
                       <span className="text-[#A1A1AA]">Sunday:</span>
-                      <span className="font-medium text-white">7:00 AM – 1:00 PM</span>
+                      <span className="font-medium text-white">Closed</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-[#A1A1AA]">Trainers:</span>
@@ -234,7 +234,7 @@ export default function VisitPage() {
                 Centrally located in Kapadvanj.
               </h2>
               <p className="mt-3 text-sm sm:text-base text-[#A1A1AA]">
-                Easily accessible from Station Road and Town Hall Circle.
+                Located at AK Plaza on Kapadvanj – Modasa Road, Dholi Kui.
               </p>
             </div>
 
@@ -243,7 +243,7 @@ export default function VisitPage() {
                 <div className="flex items-center gap-2.5">
                   <div className="w-2.5 h-2.5 rounded-full bg-[#FF7A00] animate-pulse" />
                   <span className="text-xs sm:text-sm font-medium text-white">
-                    Nexus Elite Complex, Floors 2 &amp; 3
+                    AK Plaza, Dholi Kui, Kapadvanj
                   </span>
                 </div>
                 <a

@@ -11,14 +11,14 @@ export const businessFaqs: FaqItem[] = [
     category: "Location",
     question: "Where is Le Zara Fitness located?",
     answer:
-      "Le Zara Fitness is located on the 2nd & 3rd Floors of Nexus Elite Complex, Station Road, Near Town Hall Circle, Kapadvanj, Gujarat 387620. We are directly opposite the City Civic Center, just 2 minutes from the Station Road intersection, with dedicated covered ground-level parking.",
+      "Le Zara Fitness is located at AK Plaza, Kapadvanj - Modasa Road, Dholi Kui, Kapadvanj, Gujarat 387620, with convenient street access and dedicated parking.",
   },
   {
     id: 2,
     category: "Timings",
     question: "What are the gym opening hours?",
     answer:
-      "We are open Monday through Saturday from 6:00 AM to 10:00 PM with continuous floor coach supervision. On Sundays, we are open from 7:00 AM to 1:00 PM for recovery, light cardio, and mobility sessions.",
+      "We are open Monday through Saturday with morning sessions from 5:00 AM to 9:00 AM and evening sessions from 5:00 PM to 9:00 PM. We are closed on Sundays.",
   },
   {
     id: 3,
@@ -37,9 +37,9 @@ export const businessFaqs: FaqItem[] = [
   {
     id: 5,
     category: "Facilities",
-    question: "What facilities are available?",
+    question: "What facilities and classes are available?",
     answer:
-      "Our 5,000 sq. ft club includes a Biomechanical Strength Floor, 20-metre Sprint Turf & Agility Track, Shock-Absorbing Cardio Deck (treadmills, assault bikes, Concept2 rowers), Olympic Free Weight Enclave (power racks & dumbbells up to 50kg), Hot Shower & Changing Suites, Steam Bath Suite, and Filtered UV Hydration Stations.",
+      "We offer Strength Training, Cardio, Yoga, and certified personal coaching across our Biomechanical Strength Floor, Sprint Turf & Agility Track, Cardio Deck, Olympic Free Weight Enclave, Locker & Steam Suites, and RO Hydration Stations.",
   },
   {
     id: 6,

@@ -43,6 +43,7 @@ export function Footer() {
               <li><Link href="#transformations" className="hover:text-white transition-colors">Outcomes</Link></li>
               <li><Link href="#trainers" className="hover:text-white transition-colors">Trainers</Link></li>
               <li><Link href="#rules" className="hover:text-white transition-colors">Rules</Link></li>
+              <li><Link href="#faq" className="hover:text-white transition-colors">FAQ</Link></li>
             </ul>
           </div>
 
@@ -69,9 +70,9 @@ export function Footer() {
           {/* Col 4: Hours & Contact */}
           <div className="col-span-2 md:col-span-3 space-y-2 text-xs text-[#A1A1AA]">
             <span className="font-semibold text-white block">Hours &amp; Location</span>
-            <p>{siteConfig.address.line1}, {siteConfig.address.city}</p>
-            <p>Mon – Sat: 6:00 AM – 10:00 PM</p>
-            <p>Sun: 7:00 AM – 1:00 PM</p>
+            <p>{siteConfig.address.line1}, {siteConfig.address.line2}, {siteConfig.address.city}</p>
+            <p>Mon – Sat: 5:00 AM – 9:00 AM, 5:00 PM – 9:00 PM</p>
+            <p>Sun: Closed</p>
             <p className="text-white/80 pt-1">{siteConfig.displayPhone}</p>
           </div>
         </div>

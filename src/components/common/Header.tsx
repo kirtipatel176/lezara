@@ -339,7 +339,7 @@ export function Header() {
           </Link>
 
           <p className="text-center text-xs text-[#A1A1AA] pt-1">
-            Mon – Sat 6 AM – 10 PM · Sun 7 AM – 1 PM
+            Mon – Sat 5–9 AM &amp; 5–9 PM · Sun Closed
           </p>
         </div>
       </div>

@@ -12,9 +12,8 @@ export const contactDetails = {
   googleMapsEmbed: businessData.googleMapsEmbed,
   parking: businessData.parking,
   directions: [
-    "Located at Nexus Elite Complex, Station Road, Near Town Hall Circle, Kapadvanj.",
-    "Beside 365 The Festival Restaurant and near Adani Shantigram.",
-    "Unit No 105 - 107 with convenient street and plaza access.",
+    "Located at AK Plaza, Kapadvanj - Modasa Road, Dholi Kui, Kapadvanj, Gujarat 387620.",
+    "Easily accessible along the main Kapadvanj – Modasa Road in Dholi Kui.",
     "Dedicated covered and open parking available for both two-wheelers and four-wheelers.",
   ],
 };
