@@ -79,42 +79,35 @@ export function FacilitiesSection() {
     <section
       ref={sectionRef}
       id="facilities"
-      className="scroll-mt-16 py-12 sm:py-16 bg-[#121014] text-[#ECEBEE] border-b border-[#1F1B24]"
+      className="scroll-mt-20 py-12 sm:py-16 bg-black text-white"
     >
       <div id="environment" className="sr-only" aria-hidden="true" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-        <div data-facilities-header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 border-b border-[#1F1B24]">
-          <div>
-            <span className="text-[11px] font-normal uppercase tracking-[0.12em] text-[#8E8D93] block mb-1">
-              01 · Training Environment
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-light tracking-[0.03em] leading-tight text-[#ECEBEE]">
-              Facilities &amp; Equipment
-            </h2>
-          </div>
-
-          <Link
-            href="/club"
-            className="inline-flex items-center gap-1.5 text-[13px] font-normal text-[#8E8D93] hover:text-[#ECEBEE] transition-colors shrink-0 self-start sm:self-auto"
-          >
-            <span>Full Equipment Specs</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#8B5CF6]" />
-          </Link>
+      <div className="max-w-6xl mx-auto px-4 sm:px-8">
+        <div data-facilities-header className="text-center max-w-2xl mx-auto">
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#1C1C1E] border border-white/10 text-[11px] font-normal text-white/75 mb-3">
+            01 · Facilities
+          </span>
+          <h2 className="text-3xl sm:text-[42px] font-semibold tracking-[-0.04em] leading-[1.12] text-white">
+            Six dedicated zones. Built for serious training.
+          </h2>
+          <p className="mt-3 text-sm sm:text-base font-normal text-[#A1A1AA]">
+            Commercial strength, free weights, cardio, turf, and recovery—maintained and sanitized daily.
+          </p>
         </div>
 
-        {/* Category Filter Tabs */}
-        <div className="mt-5 flex overflow-x-auto no-scrollbar items-center gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
+        {/* Category Filter Chips */}
+        <div className="mt-6 flex overflow-x-auto no-scrollbar items-center sm:justify-center gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
           {equipmentCategories.map((cat) => (
             <button
               key={cat.id}
               type="button"
               onClick={() => setSelectedCategory(cat.id)}
               className={cn(
-                "text-xs font-normal tracking-[0.04em] px-3.5 py-2 rounded-none transition-colors cursor-pointer whitespace-nowrap shrink-0",
+                "text-xs font-medium px-3.5 py-1.5 rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0 border",
                 selectedCategory === cat.id
-                  ? "bg-[#8B5CF6] text-[#09080A]"
-                  : "bg-[#09080A] text-[#8E8D93] border border-[#1F1B24] hover:border-[#374151] hover:text-[#ECEBEE]"
+                  ? "bg-white text-black border-white"
+                  : "bg-[#1C1C1E] text-white/70 border-white/10 hover:text-white hover:border-white/25"
               )}
             >
               {cat.id === "all" ? "All Zones" : cat.label}
@@ -124,23 +117,23 @@ export function FacilitiesSection() {
 
         {/* Mobile Horizontal Snap Strip / Desktop Compact 3-Column Grid */}
         <div ref={gridRef}>
-          <div className="mt-4 flex sm:hidden items-center justify-between text-[11px] text-[#8E8D93]">
+          <div className="mt-4 flex sm:hidden items-center justify-between text-[11px] text-[#A1A1AA]">
             <span>
               {selectedCategory === "all"
                 ? `${clubFacilities.length} Dedicated Zones`
                 : `${filteredEquipment.length} Equipment Items`}
             </span>
-            <span className="text-[#8B5CF6]">Swipe →</span>
+            <span className="text-[#FF7A00]">Swipe →</span>
           </div>
           {selectedCategory === "all" ? (
-            <div className="mt-3 sm:mt-6 flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
+            <div className="mt-3 sm:mt-7 flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
               {clubFacilities.map((facility) => (
                 <div
                   key={facility.id}
                   data-facility-card
-                  className="w-[74vw] max-w-[270px] sm:w-auto sm:max-w-none shrink-0 snap-center group space-y-2.5 bg-[#09080A] border border-[#1F1B24] hover:border-[#374151] rounded-lg p-3 transition-colors"
+                  className="w-[74vw] max-w-[270px] sm:w-auto sm:max-w-none shrink-0 snap-center group space-y-3 bg-[#111111] border border-white/10 hover:border-white/25 rounded-xl p-3 transition-colors"
                 >
-                  <div className="relative h-36 sm:h-40 rounded-sm overflow-hidden bg-[#121014]">
+                  <div className="relative h-36 sm:h-40 rounded-lg overflow-hidden bg-black">
                     <Image
                       src={facility.image}
                       alt={facility.name}
@@ -150,10 +143,10 @@ export function FacilitiesSection() {
                     />
                   </div>
                   <div>
-                    <h3 className="text-sm font-normal tracking-[0.02em] text-[#ECEBEE] leading-snug">
+                    <h3 className="text-sm font-semibold tracking-[-0.01em] text-white leading-snug">
                       {facility.name}
                     </h3>
-                    <p className="text-xs font-light text-[#8E8D93] mt-1 leading-relaxed line-clamp-2">
+                    <p className="text-xs font-normal text-[#A1A1AA] mt-1 leading-relaxed line-clamp-2">
                       {zoneShortSummary[facility.id] ?? facility.headline}
                     </p>
                   </div>
@@ -161,14 +154,14 @@ export function FacilitiesSection() {
               ))}
             </div>
           ) : (
-            <div className="mt-3 sm:mt-6 flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
+            <div className="mt-3 sm:mt-7 flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
               {filteredEquipment.map((item) => (
                 <div
                   key={item.id}
                   data-facility-card
-                  className="w-[74vw] max-w-[270px] sm:w-auto sm:max-w-none shrink-0 snap-center group space-y-2.5 bg-[#09080A] border border-[#1F1B24] hover:border-[#374151] rounded-lg p-3 transition-colors"
+                  className="w-[74vw] max-w-[270px] sm:w-auto sm:max-w-none shrink-0 snap-center group space-y-3 bg-[#111111] border border-white/10 hover:border-white/25 rounded-xl p-3 transition-colors"
                 >
-                  <div className="relative h-36 sm:h-40 rounded-sm overflow-hidden bg-[#121014]">
+                  <div className="relative h-36 sm:h-40 rounded-lg overflow-hidden bg-black">
                     <Image
                       src={item.image}
                       alt={item.name}
@@ -178,10 +171,10 @@ export function FacilitiesSection() {
                     />
                   </div>
                   <div>
-                    <h3 className="text-sm font-normal tracking-[0.02em] text-[#ECEBEE] leading-snug">
+                    <h3 className="text-sm font-semibold tracking-[-0.01em] text-white leading-snug">
                       {item.name}
                     </h3>
-                    <p className="text-xs font-light text-[#8E8D93] mt-1 line-clamp-1">
+                    <p className="text-xs font-normal text-[#A1A1AA] mt-1 line-clamp-1">
                       {item.specs.slice(0, 2).join(" · ")}
                     </p>
                   </div>
@@ -189,6 +182,16 @@ export function FacilitiesSection() {
               ))}
             </div>
           )}
+        </div>
+
+        <div className="mt-6 text-center">
+          <Link
+            href="/club"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A1A1AA] hover:text-white transition-colors"
+          >
+            <span>View Full Equipment Specs</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[#FF7A00]" />
+          </Link>
         </div>
       </div>
     </section>

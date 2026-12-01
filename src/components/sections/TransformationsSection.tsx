@@ -75,36 +75,29 @@ export function TransformationsSection() {
     <section
       ref={sectionRef}
       id="transformations"
-      className="scroll-mt-16 py-12 sm:py-16 bg-[#121014] text-[#ECEBEE] border-b border-[#1F1B24]"
+      className="scroll-mt-20 py-12 sm:py-16 bg-black text-white"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-        <div data-transform-header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 border-b border-[#1F1B24]">
-          <div>
-            <span className="text-[11px] font-normal uppercase tracking-[0.12em] text-[#8E8D93] block mb-1">
-              03 · Member Outcomes
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-light tracking-[0.03em] leading-tight text-[#ECEBEE]">
-              Real People. Real Change.
-            </h2>
-          </div>
-
-          <Link
-            href="/results"
-            className="inline-flex items-center gap-1.5 text-[13px] font-normal text-[#8E8D93] hover:text-[#ECEBEE] transition-colors shrink-0 self-start sm:self-auto"
-          >
-            <span>Member Stories</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#8B5CF6]" />
-          </Link>
+      <div className="max-w-6xl mx-auto px-4 sm:px-8">
+        <div data-transform-header className="text-center max-w-2xl mx-auto">
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#1C1C1E] border border-white/10 text-[11px] font-normal text-white/75 mb-3">
+            03 · Member Outcomes
+          </span>
+          <h2 className="text-3xl sm:text-[42px] font-semibold tracking-[-0.04em] leading-[1.12] text-white">
+            Real people. Real consistency.
+          </h2>
+          <p className="mt-3 text-sm sm:text-base font-normal text-[#A1A1AA]">
+            Documented before-and-after transformations from Kapadvanj members.
+          </p>
         </div>
 
         {/* Before & After Split Gallery */}
-        <div className="mt-4 flex sm:hidden items-center justify-between text-[11px] text-[#8E8D93]">
+        <div className="mt-5 flex sm:hidden items-center justify-between text-[11px] text-[#A1A1AA]">
           <span>{memberTransformations.length} Verified Transformations</span>
-          <span className="text-[#8B5CF6]">Swipe →</span>
+          <span className="text-[#FF7A00]">Swipe →</span>
         </div>
         <div
           data-transform-grid
-          className="mt-3 sm:mt-6 flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-4"
+          className="mt-3 sm:mt-7 flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-4"
         >
           {memberTransformations.map((member) => {
             const visuals = beforeAfterVisuals[member.id] ?? {
@@ -117,10 +110,10 @@ export function TransformationsSection() {
               <div
                 key={member.id}
                 data-transform-card
-                className="w-[78vw] max-w-[290px] sm:w-auto sm:max-w-none shrink-0 snap-center group bg-[#09080A] border border-[#1F1B24] hover:border-[#374151] rounded-lg p-3 space-y-3 transition-colors"
+                className="w-[78vw] max-w-[290px] sm:w-auto sm:max-w-none shrink-0 snap-center group bg-[#111111] border border-white/10 hover:border-white/25 rounded-xl p-3 space-y-3 transition-colors"
               >
                 {/* Single Combined Before & After Image Frame */}
-                <div className="relative grid grid-cols-2 gap-[1px] h-44 sm:h-48 rounded-sm overflow-hidden bg-[#1F1B24]">
+                <div className="relative grid grid-cols-2 gap-[1px] h-44 sm:h-48 rounded-lg overflow-hidden bg-white/10">
                   <div className="relative w-full h-full overflow-hidden">
                     <Image
                       src={visuals.before}
@@ -129,7 +122,7 @@ export function TransformationsSection() {
                       sizes="(max-width: 640px) 39vw, (max-width: 1024px) 25vw, 13vw"
                       className="object-cover grayscale brightness-90 transition-transform duration-500 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute top-2 left-2 z-10 px-2 py-0.5 bg-[#09080A]/85 border border-[#1F1B24] text-[10px] font-normal uppercase tracking-[0.06em] text-[#ECEBEE]">
+                    <span className="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-[#2B2B2B]/90 text-[10px] font-normal text-white/80">
                       Before
                     </span>
                   </div>
@@ -142,7 +135,7 @@ export function TransformationsSection() {
                       sizes="(max-width: 640px) 39vw, (max-width: 1024px) 25vw, 13vw"
                       className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute top-2 right-2 z-10 px-2 py-0.5 bg-[#8B5CF6] text-[10px] font-normal uppercase tracking-[0.06em] text-[#09080A]">
+                    <span className="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full bg-white text-[10px] font-semibold text-black">
                       After
                     </span>
                   </div>
@@ -150,19 +143,29 @@ export function TransformationsSection() {
 
                 {/* Member Info */}
                 <div>
-                  <span className="text-[10px] font-normal uppercase tracking-[0.08em] text-[#8B5CF6] block truncate">
+                  <span className="text-[11px] font-medium text-[#FF7A00] block truncate">
                     {member.membershipDuration}
                   </span>
-                  <h3 className="text-sm font-normal tracking-[0.02em] text-[#ECEBEE] mt-0.5 truncate">
+                  <h3 className="text-sm font-semibold tracking-[-0.01em] text-white mt-0.5 truncate">
                     {member.name}
                   </h3>
-                  <p className="text-xs font-light text-[#8E8D93] mt-1 leading-relaxed line-clamp-2">
+                  <p className="text-xs font-normal text-[#A1A1AA] mt-1 leading-relaxed line-clamp-2">
                     {visuals.summary}
                   </p>
                 </div>
               </div>
             );
           })}
+        </div>
+
+        <div className="mt-6 text-center">
+          <Link
+            href="/results"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A1A1AA] hover:text-white transition-colors"
+          >
+            <span>Read Full Member Stories</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[#FF7A00]" />
+          </Link>
         </div>
       </div>
     </section>

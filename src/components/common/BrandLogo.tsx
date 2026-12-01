@@ -56,25 +56,25 @@ export function BrandLogo({
           y="1.5"
           width="37"
           height="37"
-          rx="0"
-          stroke={isLight ? "#ECEBEE" : "#09080A"}
+          rx="8"
+          stroke={isLight ? "#FFFFFF" : "#000000"}
           strokeWidth="2"
         />
         {/* L */}
         <path
           d="M11 12V27H19"
-          stroke={isLight ? "#ECEBEE" : "#09080A"}
+          stroke={isLight ? "#FFFFFF" : "#000000"}
           strokeWidth="2.4"
-          strokeLinecap="square"
-          strokeLinejoin="miter"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
         {/* Z */}
         <path
           d="M20 13H29L20.5 27H29.5"
-          stroke="#8B5CF6"
+          stroke="#FF7A00"
           strokeWidth="2.4"
-          strokeLinecap="square"
-          strokeLinejoin="miter"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
       </svg>
 
@@ -82,9 +82,9 @@ export function BrandLogo({
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-display font-medium uppercase",
+            "font-display font-bold uppercase",
             sizeClasses.title,
-            isLight ? "text-[#ECEBEE]" : "text-[#09080A]"
+            isLight ? "text-white" : "text-black"
           )}
         >
           LE ZARA
@@ -93,7 +93,7 @@ export function BrandLogo({
           className={cn(
             "font-sans font-normal uppercase mt-0.5",
             sizeClasses.subtitle,
-            isLight ? "text-[#8E8D93]" : "text-[#6B696E]"
+            isLight ? "text-[#A1A1AA]" : "text-zinc-600"
           )}
         >
           FITNESS

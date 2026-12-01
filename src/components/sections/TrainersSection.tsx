@@ -51,34 +51,31 @@ export function TrainersSection() {
     <section
       ref={sectionRef}
       id="trainers"
-      className="scroll-mt-16 py-12 sm:py-16 bg-[#09080A] text-[#ECEBEE] border-b border-[#1F1B24]"
+      className="scroll-mt-20 py-12 sm:py-16 bg-black text-white"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-        <div data-trainers-header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 border-b border-[#1F1B24]">
-          <div>
-            <span className="text-[11px] font-normal uppercase tracking-[0.12em] text-[#8E8D93] block mb-1">
-              04 · Coaching Team
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-light tracking-[0.03em] leading-tight text-[#ECEBEE]">
-              Certified Floor Trainers
-            </h2>
-          </div>
-
-          <p className="text-xs sm:text-sm font-light text-[#8E8D93] max-w-xs">
-            Strength, mobility, and conditioning specialists on the floor daily.
+      <div className="max-w-6xl mx-auto px-4 sm:px-8">
+        <div data-trainers-header className="text-center max-w-2xl mx-auto">
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#1C1C1E] border border-white/10 text-[11px] font-normal text-white/75 mb-3">
+            04 · Coaching Team
+          </span>
+          <h2 className="text-3xl sm:text-[42px] font-semibold tracking-[-0.04em] leading-[1.12] text-white">
+            Certified coaches on the floor daily.
+          </h2>
+          <p className="mt-3 text-sm sm:text-base font-normal text-[#A1A1AA]">
+            Strength, mobility, and conditioning specialists guiding every session.
           </p>
         </div>
 
         {/* Mobile Compact Rows / Desktop 4-Column Grid */}
-        <div data-trainers-grid className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <div data-trainers-grid className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
           {clubTrainers.map((trainer) => (
             <div
               key={trainer.id}
               data-trainer-card
-              className="group bg-[#121014] border border-[#1F1B24] hover:border-[#374151] rounded-lg p-3 sm:p-4 flex sm:flex-col gap-3.5 sm:gap-3 transition-colors"
+              className="group bg-[#111111] border border-white/10 hover:border-white/25 rounded-xl p-3 sm:p-4 flex sm:flex-col gap-3.5 sm:gap-3 transition-colors"
             >
               {/* Portrait */}
-              <div className="relative w-20 h-24 sm:w-full sm:h-48 shrink-0 rounded-sm overflow-hidden bg-[#09080A]">
+              <div className="relative w-20 h-24 sm:w-full sm:h-48 shrink-0 rounded-lg overflow-hidden bg-black">
                 <Image
                   src={trainer.image}
                   alt={trainer.name}
@@ -91,19 +88,19 @@ export function TrainersSection() {
               {/* Details */}
               <div className="flex-1 flex flex-col justify-between min-w-0">
                 <div>
-                  <span className="text-[10px] font-normal uppercase tracking-[0.08em] text-[#8B5CF6] block truncate">
+                  <span className="text-[11px] font-medium text-[#FF7A00] block truncate">
                     {trainer.experience.split(" Dedicated")[0]}
                   </span>
-                  <h3 className="text-sm sm:text-base font-normal tracking-[0.02em] text-[#ECEBEE] mt-0.5 truncate">
+                  <h3 className="text-sm sm:text-base font-semibold tracking-[-0.01em] text-white mt-0.5 truncate">
                     {trainer.name}
                   </h3>
-                  <p className="text-xs font-light text-[#8E8D93] mt-0.5 line-clamp-2">
+                  <p className="text-xs font-normal text-[#A1A1AA] mt-0.5 line-clamp-2">
                     {trainer.role}
                   </p>
                 </div>
 
-                <div className="mt-3 pt-2.5 border-t border-[#1F1B24] flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-light text-[#6B696E] truncate">
+                <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-normal text-white/50 truncate">
                     {trainer.specializations[0]}
                   </span>
                   <WhatsAppButton
@@ -111,7 +108,7 @@ export function TrainersSection() {
                     customMessage={`Hello Le Zara Fitness, I would like to enquire about coaching with ${trainer.name}.`}
                     variant="link"
                     showArrow
-                    className="text-xs text-[#8B5CF6] hover:text-[#ECEBEE] shrink-0"
+                    className="text-xs text-[#2F80FF] hover:text-white shrink-0"
                   >
                     Enquire
                   </WhatsAppButton>

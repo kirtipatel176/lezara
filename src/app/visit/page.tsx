@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   MapPin,
@@ -44,72 +45,84 @@ export default function VisitPage() {
   return (
     <>
       <Header />
-      <main className="flex-1 pt-24 bg-white text-[#1D1D1F]">
+      <main className="flex-1 bg-black text-white">
         {/* Page Hero Header */}
-        <section className="py-16 sm:py-24 bg-[#F5F5F7] border-b border-[#E5E7EB]">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12 text-center max-w-3xl">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3] block mb-2">
+        <section className="relative pt-28 pb-14 sm:pt-36 sm:pb-20 bg-black overflow-hidden border-b border-white/10">
+          <div className="absolute inset-0 pointer-events-none">
+            <Image
+              src="/images/hero/hero-glow-bg.jpg"
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center mix-blend-screen opacity-65"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black" />
+          </div>
+
+          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#1C1C1E] border border-white/10 text-xs font-normal text-white/75 mb-4">
               Plan Your Visit
             </span>
-            <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-tight text-[#1D1D1F] leading-[1.05]">
-              Visit the Club. <br />
-              Experience the difference.
+            <h1 className="font-black text-4xl sm:text-6xl tracking-[-0.04em] leading-[1.06] text-white">
+              Visit the Club. Experience the difference.
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-[#1D1D1F]/70 font-normal leading-relaxed">
-              We welcome prospective members to explore our 5,000 sq. ft facility, test our
-              commercial biomechanical equipment, and meet our certified floor coaches.
+            <p className="mt-4 text-sm sm:text-lg font-medium text-[#A1A1AA] max-w-2xl mx-auto leading-relaxed">
+              Explore our 5,000 sq. ft facility, test our commercial biomechanical equipment, and meet our certified floor coaches.
             </p>
 
-            <div className="mt-8 flex flex-wrap justify-center items-center gap-4">
-              <WhatsAppButton type="freeVisit" variant="primary" size="md">
+            <div className="mt-7 flex flex-wrap justify-center items-center gap-3">
+              <WhatsAppButton
+                type="freeVisit"
+                variant="primary"
+                size="md"
+                className="h-[44px] px-6 rounded-full text-sm font-semibold"
+              >
                 Book a Complimentary Tour
               </WhatsAppButton>
               <a
                 href={gymData.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="apple-btn-secondary inline-flex items-center gap-2"
+                className="inline-flex items-center gap-1.5 px-5 h-[44px] rounded-full bg-white/5 border border-white/15 hover:border-white/40 text-sm font-medium text-white transition-colors"
               >
                 <span>Open in Google Maps</span>
-                <ArrowUpRight className="w-4 h-4 text-[#86868B]" />
+                <ArrowUpRight className="w-4 h-4 text-[#FF7A00]" />
               </a>
             </div>
           </div>
         </section>
 
         {/* Essential Info Grid */}
-        <section className="py-20 sm:py-28 border-b border-[#E5E7EB]">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <section className="py-12 sm:py-16 bg-black">
+          <div className="max-w-6xl mx-auto px-4 sm:px-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Address Card */}
-              <div className="bg-[#F5F5F7] p-8 rounded-3xl border border-[#E5E7EB] flex flex-col justify-between">
+              <div className="bg-[#111111] p-5 rounded-xl border border-white/10 flex flex-col justify-between">
                 <div>
-                  <div className="w-10 h-10 rounded-2xl bg-white flex items-center justify-center text-[#0071E3] mb-6 shadow-sm">
-                    <MapPin className="w-5 h-5" />
+                  <div className="w-9 h-9 rounded-lg bg-[#1C1C1E] border border-white/10 flex items-center justify-center text-[#2F80FF] mb-4">
+                    <MapPin className="w-4 h-4" />
                   </div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#86868B] block mb-2">
+                  <span className="text-[11px] font-medium text-[#A1A1AA] block mb-1">
                     Address
                   </span>
-                  <h2 className="font-display text-lg font-bold text-[#1D1D1F] leading-snug">
+                  <h2 className="text-sm font-semibold text-white leading-snug">
                     {gymData.address.line1}
                   </h2>
-                  <p className="text-sm text-[#1D1D1F]/70 mt-1 font-normal">
-                    {gymData.address.line2}
+                  <p className="text-xs text-[#A1A1AA] mt-1">
+                    {gymData.address.line2}, {gymData.address.city} {gymData.address.pincode}
                   </p>
-                  <p className="text-sm text-[#1D1D1F]/70 font-normal">
-                    {gymData.address.city}, {gymData.address.state} {gymData.address.pincode}
-                  </p>
-                  <p className="text-xs text-[#86868B] mt-4 pt-4 border-t border-[#E5E7EB]">
-                    <strong className="text-[#1D1D1F] font-medium">Landmark:</strong>{" "}
+                  <p className="text-xs text-[#A1A1AA] mt-3 pt-3 border-t border-white/10">
+                    <strong className="text-white font-medium">Landmark:</strong>{" "}
                     {gymData.address.landmark}
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-[#E5E7EB]">
+                <div className="mt-4 pt-3 border-t border-white/10">
                   <a
                     href={gymData.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-semibold text-[#0071E3] hover:underline inline-flex items-center gap-1"
+                    className="text-xs font-medium text-[#FF7A00] hover:text-white inline-flex items-center gap-1 transition-colors"
                   >
                     Get directions <ArrowUpRight className="w-3 h-3" />
                   </a>
@@ -117,63 +130,63 @@ export default function VisitPage() {
               </div>
 
               {/* Operating Hours Card */}
-              <div className="bg-[#F5F5F7] p-8 rounded-3xl border border-[#E5E7EB] flex flex-col justify-between">
+              <div className="bg-[#111111] p-5 rounded-xl border border-white/10 flex flex-col justify-between">
                 <div>
-                  <div className="w-10 h-10 rounded-2xl bg-white flex items-center justify-center text-[#0071E3] mb-6 shadow-sm">
-                    <Clock className="w-5 h-5" />
+                  <div className="w-9 h-9 rounded-lg bg-[#1C1C1E] border border-white/10 flex items-center justify-center text-[#2F80FF] mb-4">
+                    <Clock className="w-4 h-4" />
                   </div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#86868B] block mb-2">
+                  <span className="text-[11px] font-medium text-[#A1A1AA] block mb-1">
                     Operating Hours
                   </span>
-                  <h2 className="font-display text-lg font-bold text-[#1D1D1F] leading-snug">
+                  <h2 className="text-sm font-semibold text-white leading-snug">
                     Mon – Sat: 6:00 AM – 10:00 PM
                   </h2>
-                  <p className="text-sm text-[#1D1D1F]/70 mt-1 font-normal">
+                  <p className="text-xs text-[#A1A1AA] mt-1">
                     Continuous 16-hour open floor access.
                   </p>
-                  <div className="mt-4 pt-4 border-t border-[#E5E7EB] space-y-2 text-xs">
+                  <div className="mt-3 pt-3 border-t border-white/10 space-y-1.5 text-xs">
                     <div className="flex justify-between">
-                      <span className="text-[#86868B]">Sunday:</span>
-                      <span className="font-semibold text-[#1D1D1F]">7:00 AM – 1:00 PM</span>
+                      <span className="text-[#A1A1AA]">Sunday:</span>
+                      <span className="font-medium text-white">7:00 AM – 1:00 PM</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-[#86868B]">Floor Trainers:</span>
-                      <span className="font-semibold text-[#0071E3]">All Active Hours</span>
+                      <span className="text-[#A1A1AA]">Trainers:</span>
+                      <span className="font-medium text-[#FF7A00]">All Active Hours</span>
                     </div>
                   </div>
                 </div>
-                <div className="mt-6 pt-4 border-t border-[#E5E7EB]">
-                  <p className="text-xs text-[#86868B]">
+                <div className="mt-4 pt-3 border-t border-white/10">
+                  <p className="text-xs text-[#A1A1AA]">
                     {gymData.operatingHours.specialNote}
                   </p>
                 </div>
               </div>
 
               {/* Contact Card */}
-              <div className="bg-[#F5F5F7] p-8 rounded-3xl border border-[#E5E7EB] flex flex-col justify-between">
+              <div className="bg-[#111111] p-5 rounded-xl border border-white/10 flex flex-col justify-between">
                 <div>
-                  <div className="w-10 h-10 rounded-2xl bg-white flex items-center justify-center text-[#0071E3] mb-6 shadow-sm">
-                    <MessageSquare className="w-5 h-5" />
+                  <div className="w-9 h-9 rounded-lg bg-[#1C1C1E] border border-white/10 flex items-center justify-center text-[#2F80FF] mb-4">
+                    <MessageSquare className="w-4 h-4" />
                   </div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#86868B] block mb-2">
-                    Contact & Concierge
+                  <span className="text-[11px] font-medium text-[#A1A1AA] block mb-1">
+                    Contact &amp; Concierge
                   </span>
-                  <h2 className="font-display text-lg font-bold text-[#1D1D1F] leading-snug">
+                  <h2 className="text-sm font-semibold text-white leading-snug">
                     {gymData.displayPhone}
                   </h2>
-                  <p className="text-sm text-[#1D1D1F]/70 mt-1 font-normal">
+                  <p className="text-xs text-[#A1A1AA] mt-1">
                     {gymData.email}
                   </p>
-                  <p className="text-xs text-[#86868B] mt-4 pt-4 border-t border-[#E5E7EB]">
+                  <p className="text-xs text-[#A1A1AA] mt-3 pt-3 border-t border-white/10">
                     Direct WhatsApp response for quick answers, timings, and membership details.
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-[#E5E7EB]">
+                <div className="mt-4 pt-3 border-t border-white/10">
                   <WhatsAppButton
                     type="general"
                     variant="link"
                     showArrow
-                    className="text-xs font-semibold"
+                    className="text-xs font-medium text-[#2F80FF] hover:text-white"
                   >
                     Chat on WhatsApp
                   </WhatsAppButton>
@@ -181,27 +194,27 @@ export default function VisitPage() {
               </div>
 
               {/* Parking & Accessibility Card */}
-              <div className="bg-[#F5F5F7] p-8 rounded-3xl border border-[#E5E7EB] flex flex-col justify-between">
+              <div className="bg-[#111111] p-5 rounded-xl border border-white/10 flex flex-col justify-between">
                 <div>
-                  <div className="w-10 h-10 rounded-2xl bg-white flex items-center justify-center text-[#0071E3] mb-6 shadow-sm">
-                    <Car className="w-5 h-5" />
+                  <div className="w-9 h-9 rounded-lg bg-[#1C1C1E] border border-white/10 flex items-center justify-center text-[#2F80FF] mb-4">
+                    <Car className="w-4 h-4" />
                   </div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#86868B] block mb-2">
-                    Parking & Access
+                  <span className="text-[11px] font-medium text-[#A1A1AA] block mb-1">
+                    Parking &amp; Access
                   </span>
-                  <h2 className="font-display text-lg font-bold text-[#1D1D1F] leading-snug">
+                  <h2 className="text-sm font-semibold text-white leading-snug">
                     Dedicated Covered Parking
                   </h2>
-                  <p className="text-sm text-[#1D1D1F]/70 mt-1 font-normal">
+                  <p className="text-xs text-[#A1A1AA] mt-1">
                     {gymData.parking}
                   </p>
-                  <p className="text-xs text-[#86868B] mt-4 pt-4 border-t border-[#E5E7EB]">
-                    High-speed elevator and wide stair access directly to Floors 2 & 3.
+                  <p className="text-xs text-[#A1A1AA] mt-3 pt-3 border-t border-white/10">
+                    Elevator and wide stair access directly to Floors 2 &amp; 3.
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-[#E5E7EB]">
-                  <span className="text-xs font-medium text-[#1D1D1F] inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0071E3]" />
+                <div className="mt-4 pt-3 border-t border-white/10">
+                  <span className="text-xs font-medium text-white inline-flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#2F80FF]" />
                     CCTV monitored parking
                   </span>
                 </div>
@@ -211,41 +224,41 @@ export default function VisitPage() {
         </section>
 
         {/* Interactive Location Map Section */}
-        <section className="py-20 sm:py-28 border-b border-[#E5E7EB] bg-[#F5F5F7]">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12">
-            <div className="max-w-2xl mb-12">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3] block mb-2">
+        <section className="py-12 sm:py-16 bg-black">
+          <div className="max-w-6xl mx-auto px-4 sm:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-8">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#1C1C1E] border border-white/10 text-[11px] text-white/75 mb-3">
                 Location Map
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1D1D1F]">
+              <h2 className="text-3xl sm:text-[42px] font-semibold tracking-[-0.04em] leading-[1.12] text-white">
                 Centrally located in Kapadvanj.
               </h2>
-              <p className="mt-3 text-base text-[#1D1D1F]/70 font-normal">
-                Easily accessible from all residential neighborhoods, Station Road, and Town Hall Circle.
+              <p className="mt-3 text-sm sm:text-base text-[#A1A1AA]">
+                Easily accessible from Station Road and Town Hall Circle.
               </p>
             </div>
 
-            <div className="bg-white rounded-3xl overflow-hidden border border-[#E5E7EB] shadow-sm">
-              <div className="p-4 sm:p-6 bg-white border-b border-[#E5E7EB] flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-3 h-3 rounded-full bg-[#0071E3] animate-pulse" />
-                  <span className="text-sm font-semibold text-[#1D1D1F]">
-                    Nexus Elite Complex, Floors 2 & 3
+            <div className="bg-[#111111] rounded-2xl overflow-hidden border border-white/10">
+              <div className="p-4 sm:px-6 bg-[#111111] border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#FF7A00] animate-pulse" />
+                  <span className="text-xs sm:text-sm font-medium text-white">
+                    Nexus Elite Complex, Floors 2 &amp; 3
                   </span>
                 </div>
                 <a
                   href={gymData.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="apple-btn-secondary !py-2 !px-4 !text-xs inline-flex items-center gap-1.5"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1C1C1E] border border-white/15 hover:border-white/40 text-xs font-medium text-white transition-colors"
                 >
                   <span>Open Full Screen Navigation</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#86868B]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#FF7A00]" />
                 </a>
               </div>
 
               {/* Map Iframe */}
-              <div className="relative w-full h-[450px] sm:h-[550px] bg-[#E5E7EB]">
+              <div className="relative w-full h-[360px] sm:h-[460px] bg-black">
                 <iframe
                   title="LE ZARA FITNESS Location Map in Kapadvanj"
                   src={gymData.googleMapsEmbed}
@@ -263,62 +276,59 @@ export default function VisitPage() {
         </section>
 
         {/* First Visit Checklist & What to Expect */}
-        <section className="py-20 sm:py-28 border-b border-[#E5E7EB]">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <section className="py-12 sm:py-16 bg-black">
+          <div className="max-w-6xl mx-auto px-4 sm:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left Column: What to Bring */}
-              <div className="lg:col-span-6 space-y-6">
+              <div className="lg:col-span-6 space-y-4">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3] block mb-2">
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#1C1C1E] border border-white/10 text-[11px] text-white/75 mb-2">
                     Preparation
                   </span>
-                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1D1D1F]">
+                  <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-white">
                     What to bring for your visit.
                   </h2>
-                  <p className="mt-3 text-base text-[#1D1D1F]/70 font-normal">
-                    We maintain strict hygiene and equipment care standards to guarantee a world-class training environment.
-                  </p>
                 </div>
 
-                <div className="space-y-4 pt-4">
-                  <div className="p-6 rounded-2xl bg-[#F5F5F7] border border-[#E5E7EB] flex items-start gap-4">
-                    <div className="w-8 h-8 rounded-xl bg-white flex items-center justify-center text-[#0071E3] shrink-0 font-bold text-sm shadow-sm">
+                <div className="space-y-3">
+                  <div className="p-4 rounded-xl bg-[#111111] border border-white/10 flex items-start gap-3.5">
+                    <div className="w-7 h-7 rounded-lg bg-[#1C1C1E] border border-white/10 flex items-center justify-center text-[#FF7A00] shrink-0 font-semibold text-xs">
                       1
                     </div>
                     <div>
-                      <h3 className="font-display text-base font-bold text-[#1D1D1F]">
+                      <h3 className="text-sm font-semibold text-white">
                         Clean Indoor Athletic Shoes
                       </h3>
-                      <p className="text-sm text-[#1D1D1F]/70 mt-1 font-normal">
-                        To preserve our specialized sprint turf and Olympic lifting platforms, outdoor road shoes must be swapped at our entrance shoe lounge.
+                      <p className="text-xs text-[#A1A1AA] mt-1 leading-relaxed">
+                        Outdoor road shoes are swapped at our entrance shoe lounge to keep our sprint turf and lifting platforms clean.
                       </p>
                     </div>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-[#F5F5F7] border border-[#E5E7EB] flex items-start gap-4">
-                    <div className="w-8 h-8 rounded-xl bg-white flex items-center justify-center text-[#0071E3] shrink-0 font-bold text-sm shadow-sm">
+                  <div className="p-4 rounded-xl bg-[#111111] border border-white/10 flex items-start gap-3.5">
+                    <div className="w-7 h-7 rounded-lg bg-[#1C1C1E] border border-white/10 flex items-center justify-center text-[#FF7A00] shrink-0 font-semibold text-xs">
                       2
                     </div>
                     <div>
-                      <h3 className="font-display text-base font-bold text-[#1D1D1F]">
+                      <h3 className="text-sm font-semibold text-white">
                         Comfortable Workout Apparel
                       </h3>
-                      <p className="text-sm text-[#1D1D1F]/70 mt-1 font-normal">
-                        Wear breathable gym attire that permits full hip and shoulder range of motion for testing machines or doing agility drills.
+                      <p className="text-xs text-[#A1A1AA] mt-1 leading-relaxed">
+                        Breathable gym attire that allows full range of motion for testing machines or agility drills.
                       </p>
                     </div>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-[#F5F5F7] border border-[#E5E7EB] flex items-start gap-4">
-                    <div className="w-8 h-8 rounded-xl bg-white flex items-center justify-center text-[#0071E3] shrink-0 font-bold text-sm shadow-sm">
+                  <div className="p-4 rounded-xl bg-[#111111] border border-white/10 flex items-start gap-3.5">
+                    <div className="w-7 h-7 rounded-lg bg-[#1C1C1E] border border-white/10 flex items-center justify-center text-[#FF7A00] shrink-0 font-semibold text-xs">
                       3
                     </div>
                     <div>
-                      <h3 className="font-display text-base font-bold text-[#1D1D1F]">
-                        Personal Water Bottle & Sweat Towel
+                      <h3 className="text-sm font-semibold text-white">
+                        Personal Water Bottle &amp; Sweat Towel
                       </h3>
-                      <p className="text-sm text-[#1D1D1F]/70 mt-1 font-normal">
-                        Chilled and ambient multistage RO water refilling stations are situated on both floors. Towels can also be provided upon request.
+                      <p className="text-xs text-[#A1A1AA] mt-1 leading-relaxed">
+                        Chilled and ambient RO water refilling stations are on both floors; towels are also available on request.
                       </p>
                     </div>
                   </div>
@@ -326,58 +336,55 @@ export default function VisitPage() {
               </div>
 
               {/* Right Column: What to Expect */}
-              <div className="lg:col-span-6 space-y-6">
+              <div className="lg:col-span-6 space-y-4">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3] block mb-2">
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#1C1C1E] border border-white/10 text-[11px] text-white/75 mb-2">
                     The Experience
                   </span>
-                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1D1D1F]">
+                  <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-white">
                     What happens during your tour.
                   </h2>
-                  <p className="mt-3 text-base text-[#1D1D1F]/70 font-normal">
-                    We value your time. Your visit is tailored to your fitness background and goals.
-                  </p>
                 </div>
 
-                <div className="space-y-4 pt-4">
-                  <div className="p-6 rounded-2xl bg-white border border-[#E5E7EB] shadow-sm flex items-start gap-4">
-                    <div className="w-8 h-8 rounded-xl bg-[#0071E3]/10 flex items-center justify-center text-[#0071E3] shrink-0 font-bold text-sm">
+                <div className="space-y-3">
+                  <div className="p-4 rounded-xl bg-[#111111] border border-white/10 flex items-start gap-3.5">
+                    <div className="w-7 h-7 rounded-lg bg-[#2F80FF]/15 flex items-center justify-center text-[#2F80FF] shrink-0 font-semibold text-xs">
                       ✓
                     </div>
                     <div>
-                      <h3 className="font-display text-base font-bold text-[#1D1D1F]">
+                      <h3 className="text-sm font-semibold text-white">
                         15-Minute Facility Walkthrough
                       </h3>
-                      <p className="text-sm text-[#1D1D1F]/70 mt-1 font-normal">
-                        Explore the biomechanical strength zone, Olympic racks, sprint turf, and luxury locker/steam amenities with a coach.
+                      <p className="text-xs text-[#A1A1AA] mt-1 leading-relaxed">
+                        Explore the biomechanical strength zone, Olympic racks, sprint turf, and steam amenities with a coach.
                       </p>
                     </div>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-white border border-[#E5E7EB] shadow-sm flex items-start gap-4">
-                    <div className="w-8 h-8 rounded-xl bg-[#0071E3]/10 flex items-center justify-center text-[#0071E3] shrink-0 font-bold text-sm">
+                  <div className="p-4 rounded-xl bg-[#111111] border border-white/10 flex items-start gap-3.5">
+                    <div className="w-7 h-7 rounded-lg bg-[#2F80FF]/15 flex items-center justify-center text-[#2F80FF] shrink-0 font-semibold text-xs">
                       ✓
                     </div>
                     <div>
-                      <h3 className="font-display text-base font-bold text-[#1D1D1F]">
+                      <h3 className="text-sm font-semibold text-white">
                         Complimentary Movement Screen
                       </h3>
-                      <p className="text-sm text-[#1D1D1F]/70 mt-1 font-normal">
-                        Optionally assess your shoulder mobility, squat mechanics, and posture in our private personal training suite.
+                      <p className="text-xs text-[#A1A1AA] mt-1 leading-relaxed">
+                        Optionally assess your shoulder mobility, squat mechanics, and posture in our private coaching studio.
                       </p>
                     </div>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-white border border-[#E5E7EB] shadow-sm flex items-start gap-4">
-                    <div className="w-8 h-8 rounded-xl bg-[#0071E3]/10 flex items-center justify-center text-[#0071E3] shrink-0 font-bold text-sm">
+                  <div className="p-4 rounded-xl bg-[#111111] border border-white/10 flex items-start gap-3.5">
+                    <div className="w-7 h-7 rounded-lg bg-[#2F80FF]/15 flex items-center justify-center text-[#2F80FF] shrink-0 font-semibold text-xs">
                       ✓
                     </div>
                     <div>
-                      <h3 className="font-display text-base font-bold text-[#1D1D1F]">
+                      <h3 className="text-sm font-semibold text-white">
                         Zero Pushy Sales Tactics
                       </h3>
-                      <p className="text-sm text-[#1D1D1F]/70 mt-1 font-normal">
-                        We review our published membership rates openly. You will never encounter hidden fees, high-pressure deadlines, or aggressive follow-ups.
+                      <p className="text-xs text-[#A1A1AA] mt-1 leading-relaxed">
+                        We review published membership rates openly—no hidden fees, high-pressure deadlines, or aggressive follow-ups.
                       </p>
                     </div>
                   </div>
@@ -388,28 +395,28 @@ export default function VisitPage() {
         </section>
 
         {/* Visit FAQs */}
-        <section className="py-20 sm:py-28 border-b border-[#E5E7EB] bg-[#F5F5F7]">
-          <div className="max-w-4xl mx-auto px-6 lg:px-12">
-            <div className="text-center mb-12">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3] block mb-2">
+        <section className="py-12 sm:py-16 bg-black">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6">
+            <div className="text-center mb-8">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#1C1C1E] border border-white/10 text-[11px] text-white/75 mb-3">
                 Frequently Asked
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1D1D1F]">
+              <h2 className="text-2xl sm:text-[42px] font-semibold tracking-[-0.04em] text-white">
                 Questions about visiting.
               </h2>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-3">
               {visitFaqs.map((faq, index) => (
                 <div
                   key={index}
-                  className="bg-white p-6 sm:p-7 rounded-2xl border border-[#E5E7EB] shadow-sm"
+                  className="bg-[#111111] p-5 rounded-xl border border-white/10"
                 >
-                  <h3 className="font-display text-base sm:text-lg font-bold text-[#1D1D1F] flex items-center gap-2">
-                    <HelpCircle className="w-5 h-5 text-[#0071E3] shrink-0" />
+                  <h3 className="text-sm sm:text-base font-semibold text-white flex items-center gap-2.5">
+                    <HelpCircle className="w-4 h-4 text-[#2F80FF] shrink-0" />
                     <span>{faq.q}</span>
                   </h3>
-                  <p className="mt-3 text-sm text-[#1D1D1F]/75 font-normal leading-relaxed pl-7">
+                  <p className="mt-2 text-xs sm:text-sm text-[#A1A1AA] leading-relaxed pl-6">
                     {faq.a}
                   </p>
                 </div>
@@ -419,28 +426,35 @@ export default function VisitPage() {
         </section>
 
         {/* Final CTA Banner */}
-        <section className="py-20 sm:py-28 bg-[#1D1D1F] text-white">
-          <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3] block mb-3">
-              Complimentary Walkthrough
-            </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
-              Ready to see the space in person?
-            </h2>
-            <p className="mt-4 text-base sm:text-lg text-white/70 font-normal leading-relaxed max-w-xl mx-auto">
-              Message us on WhatsApp to schedule your tour today. We will have a certified coach ready to greet you.
-            </p>
+        <section className="py-12 sm:py-16 bg-black">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6">
+            <div className="bg-[#111111] border border-white/10 rounded-2xl p-8 sm:p-10 text-center space-y-5">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#1C1C1E] border border-white/10 text-[11px] text-white/75">
+                Complimentary Walkthrough
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-semibold tracking-[-0.04em] text-white leading-tight">
+                Ready to see the space in person?
+              </h2>
+              <p className="text-sm sm:text-base text-[#A1A1AA] max-w-xl mx-auto">
+                Message us on WhatsApp to schedule your tour today. We will have a certified coach ready to greet you.
+              </p>
 
-            <div className="mt-8 flex flex-wrap justify-center items-center gap-4">
-              <WhatsAppButton type="freeVisit" variant="primary" size="md">
-                Schedule Your Free Visit via WhatsApp
-              </WhatsAppButton>
-              <Link
-                href="/#membership"
-                className="apple-btn-secondary !text-white !border-white/40 hover:!bg-white hover:!text-[#1D1D1F]"
-              >
-                View Membership Pricing
-              </Link>
+              <div className="pt-1 flex flex-wrap justify-center items-center gap-3">
+                <WhatsAppButton
+                  type="freeVisit"
+                  variant="primary"
+                  size="md"
+                  className="h-[44px] px-6 rounded-full text-sm font-semibold"
+                >
+                  Schedule Your Free Visit
+                </WhatsAppButton>
+                <Link
+                  href="/#membership"
+                  className="inline-flex items-center justify-center px-5 h-[44px] rounded-full bg-white/5 border border-white/15 hover:border-white/40 text-sm font-medium text-white transition-colors"
+                >
+                  View Membership Pricing
+                </Link>
+              </div>
             </div>
           </div>
         </section>

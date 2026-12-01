@@ -1,26 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: #8B5CF6;
-  --color-secondary: #ECEBEE;
-  --color-tertiary: #8E8D93;
-  --color-neutral: #09080A;
-  --color-surface: #121014;
-  --color-on-surface: #ECEBEE;
-  --color-muted: #6B696E;
-  --color-border: #374151;
-  --color-border-subtle: #1F1B24;
+  --color-primary: #FFFFFF;
+  --color-secondary: #A1A1AA;
+  --color-tertiary: #FF7A00;
+  --color-neutral: #000000;
+  --color-surface: #111111;
+  --color-on-surface: #FFFFFF;
+  --color-accent-blue: #2F80FF;
+  --color-accent-orange: #FF5A1F;
   --color-error: #EF4444;
 
-  --background: #09080A;
-  --foreground: #ECEBEE;
+  --background: #000000;
+  --foreground: #FFFFFF;
 
-  --font-sans: 'Archivo', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
 }
 
 html {
-  background-color: #09080A;
-  color: #ECEBEE;
+  background-color: #000000;
+  color: #FFFFFF;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -29,7 +28,7 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  font-weight: 300;
+  font-weight: 400;
   overflow-x: hidden;
 }
 
@@ -45,36 +44,37 @@ body {
   scrollbar-width: none;
 }
 
-/* Vlad Prozapas Dark Architectural Button Presets */
+/* Screen Movie Button Presets */
 .apple-btn-primary {
-  background-color: #8B5CF6;
-  color: #09080A;
-  border-radius: 0px;
-  padding: 12px 20px;
-  height: 51px;
+  background-color: #FFFFFF;
+  color: #000000;
+  border-radius: 12px;
+  padding: 8px 16px;
+  min-height: 40px;
   font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: background-color 0.2s ease, opacity 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .apple-btn-primary:hover {
-  background-color: #9D74F7;
+  background-color: rgba(255, 255, 255, 0.9);
 }
 
 .apple-btn-secondary {
-  background-color: #121014;
-  color: #ECEBEE;
-  border: 1px solid #374151;
-  border-radius: 0px;
-  padding: 12px 20px;
-  height: 51px;
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  padding: 8px 16px;
+  min-height: 40px;
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 400;
   display: inline-flex;
   align-items: center;
@@ -84,8 +84,8 @@ body {
 }
 
 .apple-btn-secondary:hover {
-  border-color: #8B5CF6;
-  background-color: #1F1B24;
+  border-color: rgba(255, 255, 255, 0.5);
+  background-color: rgba(255, 255, 255, 0.06);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -44,22 +44,14 @@ function DesktopLink({
       onClick={(e) => onClick(e, link)}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "relative px-3 py-2 text-[14px] font-normal rounded-none",
-        "transition-colors duration-150 outline-none",
-        "focus-visible:ring-1 focus-visible:ring-[#8B5CF6]",
+        "px-2.5 py-1 text-[12px] leading-[18px] transition-colors duration-150 outline-none whitespace-nowrap",
+        "focus-visible:ring-1 focus-visible:ring-white/50 rounded-full",
         isActive
-          ? "text-[#ECEBEE]"
-          : "text-[#8E8D93] hover:text-[#ECEBEE]"
+          ? "text-white font-semibold"
+          : "text-[#A1A1AA] font-normal hover:text-white"
       )}
     >
       {link.label}
-      {/* Active violet underline indicator */}
-      {isActive && (
-        <span
-          className="absolute bottom-0 left-3 right-3 h-[1.5px] bg-[#8B5CF6]"
-          aria-hidden="true"
-        />
-      )}
     </Link>
   );
 }
@@ -67,21 +59,12 @@ function DesktopLink({
 // ─── Main Header ─────────────────────────────────────────────────────────────
 
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("hero");
   const pathname = usePathname();
   const router = useRouter();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
-
-  // ── Scroll detection ──────────────────────────────────────────────────────
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   // ── Active section detection via IntersectionObserver ────────────────────
 
@@ -172,39 +155,31 @@ export function Header() {
   return (
     <>
       <header
-        className={cn(
-          "fixed top-0 left-0 right-0 z-50",
-          "transition-all duration-300 ease-in-out",
-          scrolled || !isHome
-            ? "bg-[#09080A]/95 backdrop-blur-md border-b border-[#1F1B24]"
-            : "bg-gradient-to-b from-[#09080A]/80 via-[#09080A]/30 to-transparent border-b border-transparent"
-        )}
+        className="fixed top-3 sm:top-5 left-0 right-0 z-50 px-3 sm:px-6 flex justify-center pointer-events-none"
         aria-label="Site navigation"
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-          <div
-            className={cn(
-              "flex items-center justify-between",
-              "transition-all duration-300",
-              scrolled || !isHome ? "h-16" : "h-20"
-            )}
-          >
+        <div
+          className={cn(
+            "pointer-events-auto w-full max-w-3xl rounded-full px-3 sm:px-4 py-1.5",
+            "bg-[rgba(20,20,20,0.88)] backdrop-blur-xl",
+            "border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]",
+            "transition-all duration-300"
+          )}
+        >
+          <div className="flex items-center justify-between gap-3">
             {/* ── Brand Logo ──────────────────────────────────────────── */}
             <Link
               href="/"
               onClick={(e) => handleNavClick(e, { label: "Home", href: "/", sectionId: "hero" })}
-              className="flex items-center gap-3 shrink-0 outline-none focus-visible:ring-1 focus-visible:ring-[#8B5CF6] py-1"
+              className="flex items-center gap-2 shrink-0 outline-none focus-visible:ring-1 focus-visible:ring-white/50 pl-1"
               aria-label="LE ZARA FITNESS — Home"
             >
               <BrandLogo variant="light" size="sm" />
-              <span className="hidden md:inline text-[11px] font-normal tracking-[0.04em] border-l border-[#1F1B24] pl-3 text-[#8E8D93]">
-                Kapadvanj
-              </span>
             </Link>
 
             {/* ── Desktop Navigation ───────────────────────────────────── */}
             <nav
-              className="hidden lg:flex items-center gap-1 xl:gap-2"
+              className="hidden lg:flex items-center gap-0.5"
               aria-label="Main navigation"
             >
               {mainNavLinks.map((link) => (
@@ -218,41 +193,37 @@ export function Header() {
             </nav>
 
             {/* ── Desktop CTA ──────────────────────────────────────────── */}
-            <div className="hidden lg:flex items-center gap-3">
-              <Link
-                href="/visit"
-                className="text-[14px] font-normal px-4 py-2 rounded-none text-[#8E8D93] hover:text-[#ECEBEE] border border-transparent hover:border-[#374151] transition-colors duration-150 outline-none focus-visible:ring-1 focus-visible:ring-[#8B5CF6]"
-              >
-                Book a Visit
-              </Link>
-
+            <div className="hidden lg:flex items-center shrink-0">
               <WhatsAppButton
                 type="membership"
                 variant="primary"
                 size="sm"
+                className="h-[34px] rounded-full px-4 text-[12px] font-semibold"
               >
                 Join Now
               </WhatsAppButton>
             </div>
 
-            {/* ── Mobile: Book a Visit (compact) + Hamburger ──────────── */}
+            {/* ── Mobile: Join CTA + Hamburger ────────────────────────── */}
             <div className="flex lg:hidden items-center gap-2">
-              <Link
-                href="/visit"
-                className="hidden sm:inline-flex items-center text-[13px] font-normal px-3.5 py-2 rounded-none text-[#8E8D93] hover:text-[#ECEBEE] border border-[#1F1B24] transition-colors duration-150"
+              <WhatsAppButton
+                type="membership"
+                variant="primary"
+                size="sm"
+                className="h-[32px] rounded-full px-3 text-[11px] font-semibold"
               >
-                Book a Visit
-              </Link>
+                Join Now
+              </WhatsAppButton>
 
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
-                className="flex items-center justify-center w-11 h-11 rounded-none text-[#ECEBEE] hover:bg-[#121014] transition-colors duration-150 outline-none focus-visible:ring-1 focus-visible:ring-[#8B5CF6]"
+                className="flex items-center justify-center w-8 h-8 rounded-full text-white hover:bg-white/10 transition-colors duration-150 outline-none"
                 aria-label="Open navigation menu"
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-menu"
               >
-                <Menu className="w-5 h-5" strokeWidth={1.5} />
+                <Menu className="w-4 h-4" strokeWidth={1.75} />
               </button>
             </div>
           </div>
@@ -262,7 +233,7 @@ export function Header() {
       {/* ── Mobile Menu Overlay ──────────────────────────────────────────── */}
       <div
         className={cn(
-          "fixed inset-0 z-[60] bg-[#09080A]/75 backdrop-blur-sm",
+          "fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm",
           "transition-opacity duration-300 lg:hidden",
           mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         )}
@@ -279,7 +250,7 @@ export function Header() {
         aria-label="Navigation menu"
         className={cn(
           "fixed inset-x-0 top-0 z-[70] lg:hidden",
-          "bg-[#09080A] text-[#ECEBEE] border-b border-[#1F1B24]",
+          "bg-[#111111] text-white border-b border-white/10",
           "flex flex-col",
           "transition-transform duration-300 ease-out",
           "will-change-transform",
@@ -288,11 +259,11 @@ export function Header() {
         style={{ maxHeight: "100svh" }}
       >
         {/* Panel header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#1F1B24]">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
           <Link
             href="/"
             onClick={(e) => handleNavClick(e, { label: "Home", href: "/", sectionId: "hero" })}
-            className="outline-none focus-visible:ring-1 focus-visible:ring-[#8B5CF6]"
+            className="outline-none"
             aria-label="LE ZARA FITNESS — Home"
           >
             <BrandLogo variant="light" size="sm" />
@@ -302,16 +273,16 @@ export function Header() {
             ref={closeButtonRef}
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center justify-center w-11 h-11 rounded-none text-[#ECEBEE] hover:bg-[#121014] transition-colors duration-150 outline-none focus-visible:ring-1 focus-visible:ring-[#8B5CF6]"
+            className="flex items-center justify-center w-10 h-10 rounded-full text-white hover:bg-white/10 transition-colors duration-150 outline-none"
             aria-label="Close navigation menu"
           >
-            <X className="w-5 h-5" strokeWidth={1.5} />
+            <X className="w-5 h-5" strokeWidth={1.75} />
           </button>
         </div>
 
         {/* Nav links */}
         <nav
-          className="flex-1 overflow-y-auto px-5 py-6"
+          className="flex-1 overflow-y-auto px-4 py-5"
           aria-label="Mobile navigation"
         >
           <ul className="space-y-1" role="list">
@@ -325,18 +296,18 @@ export function Header() {
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "flex items-center justify-between",
-                      "px-3 py-3.5 rounded-none border-b border-[#1F1B24]/60",
-                      "text-[16px] font-light tracking-[0.02em] leading-none",
+                      "px-4 py-3 rounded-lg",
+                      "text-sm font-medium leading-none",
                       "transition-colors duration-150 outline-none",
                       active
-                        ? "text-[#ECEBEE]"
-                        : "text-[#8E8D93] hover:text-[#ECEBEE]"
+                        ? "bg-white/10 text-white"
+                        : "text-[#A1A1AA] hover:text-white hover:bg-white/5"
                     )}
                   >
                     <span>{link.label}</span>
                     {active && (
                       <span
-                        className="w-1.5 h-1.5 bg-[#8B5CF6] shrink-0"
+                        className="w-1.5 h-1.5 rounded-full bg-[#FF7A00] shrink-0"
                         aria-hidden="true"
                       />
                     )}
@@ -348,7 +319,7 @@ export function Header() {
         </nav>
 
         {/* Panel footer — CTAs */}
-        <div className="px-5 pb-8 pt-4 border-t border-[#1F1B24] space-y-3">
+        <div className="px-4 pb-8 pt-4 border-t border-white/10 space-y-2.5">
           <WhatsAppButton
             type="membership"
             variant="primary"
@@ -362,12 +333,12 @@ export function Header() {
           <Link
             href="/visit"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center justify-center gap-2 w-full h-[51px] px-5 rounded-none text-[14px] font-normal text-[#ECEBEE] bg-[#121014] border border-[#374151] hover:border-[#8B5CF6] transition-colors duration-150"
+            className="flex items-center justify-center gap-2 w-full h-[42px] px-5 rounded-lg text-sm font-medium text-white bg-transparent border border-white/20 hover:border-white/50 transition-colors duration-150"
           >
             Book a Visit
           </Link>
 
-          <p className="text-center text-[12px] text-[#8E8D93] pt-1">
+          <p className="text-center text-xs text-[#A1A1AA] pt-1">
             Mon – Sat 6 AM – 10 PM · Sun 7 AM – 1 PM
           </p>
         </div>

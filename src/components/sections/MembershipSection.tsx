@@ -80,31 +80,34 @@ export function MembershipSection() {
     <section
       ref={sectionRef}
       id="membership"
-      className="scroll-mt-16 py-12 sm:py-16 bg-[#09080A] text-[#ECEBEE] border-b border-[#1F1B24]"
+      className="scroll-mt-20 py-12 sm:py-16 bg-black text-white"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-        <div data-membership-header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 border-b border-[#1F1B24]">
-          <div>
-            <span className="text-[11px] font-normal uppercase tracking-[0.12em] text-[#8E8D93] block mb-1">
-              02 · Club Access
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-light tracking-[0.03em] leading-tight text-[#ECEBEE]">
-              Membership Plans
-            </h2>
-          </div>
+      <div className="max-w-6xl mx-auto px-4 sm:px-8">
+        <div data-membership-header className="text-center max-w-2xl mx-auto">
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#1C1C1E] border border-white/10 text-[11px] font-normal text-white/75 mb-3">
+            02 · Membership
+          </span>
+          <h2 className="text-3xl sm:text-[42px] font-semibold tracking-[-0.04em] leading-[1.12] text-white">
+            Simple, transparent pricing.
+          </h2>
+          <p className="mt-3 text-sm sm:text-base font-normal text-[#A1A1AA]">
+            Zero joining fees, no automatic card renewals, and full floor access on every plan.
+          </p>
 
-          <button
-            type="button"
-            onClick={() => setShowTable(!showTable)}
-            className="inline-flex items-center gap-2 text-[13px] font-normal text-[#8E8D93] hover:text-[#ECEBEE] transition-colors self-start sm:self-auto cursor-pointer"
-          >
-            <Table className="w-4 h-4 text-[#8B5CF6]" />
-            <span>{showTable ? "Hide Comparison" : "Compare Plans"}</span>
-          </button>
+          <div className="mt-4">
+            <button
+              type="button"
+              onClick={() => setShowTable(!showTable)}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1C1C1E] border border-white/10 hover:border-white/30 text-xs font-medium text-white/80 hover:text-white transition-colors cursor-pointer"
+            >
+              <Table className="w-3.5 h-3.5 text-[#2F80FF]" />
+              <span>{showTable ? "Hide Plan Comparison" : "Compare All Plans"}</span>
+            </button>
+          </div>
         </div>
 
         {/* Mobile Stacked Readable Cards / Desktop 4-Column Straight Grid */}
-        <div data-membership-grid className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 items-stretch">
+        <div data-membership-grid className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 items-stretch">
           {membershipTiers.map((tier) => {
             const isPopular = Boolean(tier.popular);
             const perks = shortPerks[tier.id] ?? tier.inclusions.slice(0, 4);
@@ -114,36 +117,36 @@ export function MembershipSection() {
                 key={tier.id}
                 data-membership-card
                 className={cn(
-                  "rounded-lg p-4 sm:p-5 flex flex-col justify-between transition-colors duration-200 bg-[#121014]",
+                  "rounded-xl p-4 sm:p-5 flex flex-col justify-between transition-colors duration-200 bg-[#111111]",
                   isPopular
-                    ? "border border-[#8B5CF6]"
-                    : "border border-[#1F1B24] hover:border-[#374151]"
+                    ? "border border-[#FF7A00]/70"
+                    : "border border-white/10 hover:border-white/25"
                 )}
               >
                 <div>
                   {/* Mobile: Duration + Price side-by-side for instant comparison; Desktop: Stacked */}
-                  <div className="flex items-start justify-between gap-3 sm:block pb-3.5 border-b border-[#1F1B24]">
+                  <div className="flex items-start justify-between gap-3 sm:block pb-3.5 border-b border-white/10">
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="text-sm sm:text-base font-normal tracking-[0.02em] text-[#ECEBEE]">
+                        <h3 className="text-sm sm:text-base font-semibold tracking-[-0.01em] text-white">
                           {tier.durationLabel}
                         </h3>
                         {isPopular && (
-                          <span className="text-[10px] font-normal uppercase tracking-[0.08em] bg-[#8B5CF6] text-[#09080A] px-2 py-0.5 rounded-none">
+                          <span className="text-[10px] font-medium bg-[#FF7A00] text-black px-2 py-0.5 rounded-full">
                             Popular
                           </span>
                         )}
                       </div>
-                      <span className="block sm:hidden text-xs font-light text-[#8E8D93] mt-0.5">
+                      <span className="block sm:hidden text-xs text-[#A1A1AA] mt-0.5">
                         {tier.monthlyEquivalent}
                       </span>
                     </div>
 
                     <div className="text-right sm:text-left sm:mt-3">
-                      <span className="text-xl sm:text-3xl font-light tracking-[0.02em] text-[#ECEBEE]">
+                      <span className="text-xl sm:text-3xl font-semibold tracking-[-0.02em] text-white">
                         {tier.price}
                       </span>
-                      <span className="hidden sm:block text-xs font-light text-[#8E8D93] mt-1">
+                      <span className="hidden sm:block text-xs text-[#A1A1AA] mt-1">
                         {tier.monthlyEquivalent}
                       </span>
                     </div>
@@ -153,9 +156,9 @@ export function MembershipSection() {
                     {perks.map((perk) => (
                       <li
                         key={perk}
-                        className="flex items-start gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-light leading-snug sm:leading-relaxed text-[#ECEBEE]/85"
+                        className="flex items-start gap-1.5 sm:gap-2 text-[11px] sm:text-xs leading-snug sm:leading-relaxed text-white/80"
                       >
-                        <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 mt-0.5 text-[#8B5CF6]" />
+                        <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 mt-0.5 text-[#2F80FF]" />
                         <span>{perk}</span>
                       </li>
                     ))}
@@ -168,7 +171,7 @@ export function MembershipSection() {
                     customMessage={`Hello Le Zara Fitness, I am interested in the ${tier.name} (${tier.price}) membership plan.`}
                     variant={isPopular ? "primary" : "secondary"}
                     size="sm"
-                    className="w-full justify-center h-[40px] sm:h-[44px]"
+                    className="w-full justify-center h-[40px]"
                   >
                     Join {tier.durationLabel}
                   </WhatsAppButton>
@@ -186,9 +189,9 @@ export function MembershipSection() {
               {comparisonMatrix.map((row) => (
                 <div
                   key={row.feature}
-                  className="bg-[#121014] border border-[#1F1B24] rounded-lg p-3.5"
+                  className="bg-[#111111] border border-white/10 rounded-lg p-3.5"
                 >
-                  <p className="text-xs font-normal text-[#ECEBEE] pb-2.5 border-b border-[#1F1B24]">
+                  <p className="text-xs font-semibold text-white pb-2.5 border-b border-white/10">
                     {row.feature}
                   </p>
                   <div className="grid grid-cols-4 gap-2 pt-2.5 text-center">
@@ -203,18 +206,18 @@ export function MembershipSection() {
                       <div key={key} className="space-y-1">
                         <span
                           className={cn(
-                            "text-[10px] uppercase tracking-[0.08em] block",
-                            popular ? "text-[#8B5CF6]" : "text-[#8E8D93]"
+                            "text-[10px] font-medium block",
+                            popular ? "text-[#FF7A00]" : "text-[#A1A1AA]"
                           )}
                         >
                           {label}
                         </span>
-                        <div className="text-[11px] font-light text-[#ECEBEE] flex items-center justify-center min-h-[18px]">
+                        <div className="text-[11px] text-white flex items-center justify-center min-h-[18px]">
                           {typeof row[key] === "boolean" ? (
                             row[key] ? (
-                              <Check className="w-3.5 h-3.5 text-[#8B5CF6]" />
+                              <Check className="w-3.5 h-3.5 text-[#2F80FF]" />
                             ) : (
-                              <span className="text-[#6B696E]">—</span>
+                              <span className="text-white/30">—</span>
                             )
                           ) : (
                             <span>{row[key]}</span>
@@ -228,32 +231,32 @@ export function MembershipSection() {
             </div>
 
             {/* Desktop Comparison Table */}
-            <div className="hidden md:block bg-[#121014] rounded-lg border border-[#374151] overflow-hidden p-5 sm:p-6">
+            <div className="hidden md:block bg-[#111111] rounded-lg border border-white/10 overflow-hidden p-5 sm:p-6">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#1F1B24] text-[#8E8D93]">
-                      <th className="py-3 px-3 font-normal uppercase tracking-[0.06em]">Feature</th>
-                      <th className="py-3 px-3 font-normal uppercase tracking-[0.06em] text-center">1 Month</th>
-                      <th className="py-3 px-3 font-normal uppercase tracking-[0.06em] text-center">3 Months</th>
-                      <th className="py-3 px-3 font-normal uppercase tracking-[0.06em] text-center text-[#8B5CF6]">6 Months</th>
-                      <th className="py-3 px-3 font-normal uppercase tracking-[0.06em] text-center">12 Months</th>
+                    <tr className="border-b border-white/10 text-[#A1A1AA]">
+                      <th className="py-3 px-3 font-medium">Feature</th>
+                      <th className="py-3 px-3 font-medium text-center">1 Month</th>
+                      <th className="py-3 px-3 font-medium text-center">3 Months</th>
+                      <th className="py-3 px-3 font-medium text-center text-[#FF7A00]">6 Months</th>
+                      <th className="py-3 px-3 font-medium text-center">12 Months</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#1F1B24]">
+                  <tbody className="divide-y divide-white/10">
                     {comparisonMatrix.map((row) => (
                       <tr key={row.feature}>
-                        <td className="py-3 px-3 font-normal text-[#ECEBEE]">{row.feature}</td>
+                        <td className="py-3 px-3 font-medium text-white">{row.feature}</td>
                         {(["monthly", "quarterly", "halfYearly", "annual"] as const).map((col) => (
                           <td key={col} className="py-3 px-3 text-center">
                             {typeof row[col] === "boolean" ? (
                               row[col] ? (
-                                <Check className="w-4 h-4 text-[#8B5CF6] mx-auto" />
+                                <Check className="w-4 h-4 text-[#2F80FF] mx-auto" />
                               ) : (
-                                <span className="text-[#6B696E]">—</span>
+                                <span className="text-white/30">—</span>
                               )
                             ) : (
-                              <span className="font-light text-[#ECEBEE]">{row[col]}</span>
+                              <span className="text-white/90">{row[col]}</span>
                             )}
                           </td>
                         ))}

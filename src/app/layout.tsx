@@ -3,7 +3,7 @@ import { SmoothScrollProvider } from "@/components/common/SmoothScrollProvider";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#8B5CF6",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -132,7 +132,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap"
           rel="stylesheet"
         />
         <script
@@ -140,7 +140,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#09080A] text-[#ECEBEE] antialiased selection:bg-[#8B5CF6] selection:text-[#09080A]">
+      <body className="min-h-full flex flex-col bg-black text-white antialiased selection:bg-white selection:text-black">
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>

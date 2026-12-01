@@ -28,23 +28,23 @@ export function WhatsAppButton({
   const href = getWhatsAppUrl(type, customMessage);
 
   const baseStyles =
-    "inline-flex items-center justify-center select-none cursor-pointer transition-colors duration-200 text-center rounded-none";
+    "inline-flex items-center justify-center select-none cursor-pointer transition-all duration-200 text-center";
 
   const sizeStyles = {
-    sm: "text-[14px] px-4 py-2 min-h-[40px] gap-2 font-normal",
-    md: "text-[14px] px-5 py-3 h-[51px] gap-2 font-normal",
-    lg: "text-[16px] px-6 py-3 h-[54px] gap-2.5 font-normal",
+    sm: "text-sm px-4 py-2 h-[38px] rounded-xl gap-1.5 font-semibold tracking-[-0.01em]",
+    md: "text-sm sm:text-base px-5 py-2.5 h-[42px] rounded-xl gap-2 font-semibold tracking-[-0.01em]",
+    lg: "text-base px-6 py-3 h-[46px] rounded-xl gap-2 font-semibold tracking-[-0.01em]",
   };
 
   const variantStyles = {
     primary:
-      "bg-[#8B5CF6] text-[#09080A] hover:bg-[#9D74F7]",
+      "bg-white text-black hover:bg-white/90",
     secondary:
-      "bg-[#121014] text-[#ECEBEE] border border-[#374151] hover:border-[#8B5CF6] hover:bg-[#1F1B24]",
+      "bg-transparent text-white border border-white/20 hover:border-white/50 hover:bg-white/5 rounded-sm",
     white:
-      "bg-[#ECEBEE] text-[#09080A] hover:bg-[#8B5CF6] hover:text-[#09080A]",
+      "bg-white text-black hover:bg-white/90",
     link:
-      "bg-transparent text-[#8E8D93] hover:text-[#ECEBEE] p-0 min-h-0 h-auto rounded-none gap-1 font-normal inline-flex",
+      "bg-transparent text-[#A1A1AA] hover:text-white p-0 min-h-0 h-auto rounded-none gap-1 font-normal inline-flex",
   };
 
   return (
