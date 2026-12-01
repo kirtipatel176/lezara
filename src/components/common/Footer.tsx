@@ -30,7 +30,7 @@ export function Footer() {
               </WhatsAppButton>
             </div>
             <p className="text-[11px] text-white/45 pt-1">
-              © {new Date().getFullYear()} {siteConfig.legalName} · All rights reserved
+              © 2026 {siteConfig.legalName} · All rights reserved
             </p>
           </div>
 
