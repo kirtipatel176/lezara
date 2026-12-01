@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #8B5CF6;
+  --color-secondary: #ECEBEE;
+  --color-tertiary: #8E8D93;
+  --color-neutral: #09080A;
+  --color-surface: #121014;
+  --color-on-surface: #ECEBEE;
+  --color-muted: #6B696E;
+  --color-border: #374151;
+  --color-border-subtle: #1F1B24;
+  --color-error: #EF4444;
+
+  --background: #09080A;
+  --foreground: #ECEBEE;
+
+  --font-sans: 'Archivo', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+}
+
+html {
+  background-color: #09080A;
+  color: #ECEBEE;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-sans);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Vlad Prozapas Dark Architectural Button Presets */
+.apple-btn-primary {
+  background-color: #8B5CF6;
+  color: #09080A;
+  border-radius: 0px;
+  padding: 12px 20px;
+  height: 51px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.apple-btn-primary:hover {
+  background-color: #9D74F7;
+}
+
+.apple-btn-secondary {
+  background-color: #121014;
+  color: #ECEBEE;
+  border: 1px solid #374151;
+  border-radius: 0px;
+  padding: 12px 20px;
+  height: 51px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.apple-btn-secondary:hover {
+  border-color: #8B5CF6;
+  background-color: #1F1B24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
